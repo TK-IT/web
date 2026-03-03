@@ -52,6 +52,9 @@ urlpatterns = [
     url(r'^codeofconduct/$',
         views.flatpage, {'url': '/codeofconduct/'},
         name='codeofconduct'),
+    url(r'^eval/$',
+        views.flatpage, {'url': '/eval/'},
+        name='evaloverview'),
 
     url(r'^kalender/$',
         tkweb.apps.calendar.views.kalender,
