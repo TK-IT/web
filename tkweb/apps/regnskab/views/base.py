@@ -10,7 +10,7 @@ from django.core.exceptions import ValidationError, ImproperlyConfigured
 from django.urls import reverse
 from django.conf import settings
 from django.http import Http404, HttpResponse
-from django.db.models import F, Sum
+from django.db.models import F, Max, Sum
 from django.utils import timezone
 from django.utils.html import format_html, format_html_join
 from django.template.defaultfilters import floatformat
@@ -1431,6 +1431,27 @@ class PurchaseBatchCreate(TransactionBatchCreateBase):
                 amount = self.sign * o.amount
                 selected = True
             yield (p, amount, selected)
+
+
+class ProfilePayments(TemplateView):
+    template_name = 'regnskab/profile_payments.html'
+
+    @regnskab_permission_required_method
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        context_data = super().get_context_data(**kwargs)
+        times = dict(
+            Profile.objects.filter(transaction__kind='payment')
+            .annotate(last_payment_time=Max('transaction__time'))
+            .values_list('id', 'last_payment_time')
+        )
+        profiles = get_profiles_title_status()
+        for p in profiles:
+            p.last_payment_time = times.get(p.id)
+        context_data['profiles'] = profiles
+        return context_data
 
 
 class PaymentPurchaseList(TemplateView):

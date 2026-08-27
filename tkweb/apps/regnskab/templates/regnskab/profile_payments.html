@@ -1,0 +1,34 @@
+{% extends "regnskab/base.html" %}
+{% block title %}Seneste betalinger{% endblock %}
+{% block content %}
+<table class="tabular purchase-stats">
+<thead>
+<tr>
+<th class="name">Navn</th>
+<th>På krydslisten</th>
+<th>Seneste betaling</th>
+</tr>
+</thead>
+<tbody>
+{% for p in profiles %}
+<tr>
+<td class="name"><a class="profile-link" href="{% url 'regnskab:profile_detail' pk=p.pk %}">{{ p.title_name }}</a></td>
+<td class="status">
+{% if p.status %}
+{{ p.status.since }}
+{% else %}
+-
+{% endif %}
+</td>
+<td>
+{% if p.last_payment_time %}
+{{ p.last_payment_time }}
+{% else %}
+-
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

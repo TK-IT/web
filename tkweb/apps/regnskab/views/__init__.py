@@ -4,7 +4,7 @@ from .base import (
     SessionList, SessionUpdate,
     get_profiles_title_status, ProfileList, ProfileDetail, ProfileSearch,
     TransactionBatchCreateBase, PaymentBatchCreate, PurchaseNoteList,
-    PurchaseBatchCreate, PaymentPurchaseList,
+    PurchaseBatchCreate, PaymentPurchaseList, ProfilePayments,
 )
 from .printing import BalancePrint
 from .email import (

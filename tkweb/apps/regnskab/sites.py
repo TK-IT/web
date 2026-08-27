@@ -55,6 +55,8 @@ class RegnskabSite(object):
                 name='balance_print'),
             url(r'^profile/$', views.ProfileList.as_view(),
                 name='profile_list'),
+            url(r'^profile/payments/$', views.ProfilePayments.as_view(),
+                name='profile_payments'),
             url(r'^profile/(?P<pk>\d+)/$', views.ProfileDetail.as_view(),
                 name='profile_detail'),
             url(r'^profile/search/$', views.ProfileSearch.as_view(),
