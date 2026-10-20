@@ -26,4 +26,9 @@ urlpatterns = [
     url(r'^60/invitation/$',
         views.flatpage, {'url': '/J60/invitation/'},
         name='J60invitation'),
+
+    # J70
+    url(r'^70/$',
+        views.flatpage, {'url': '/J70/'},
+        name='J70'),
 ]
