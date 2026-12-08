@@ -8,7 +8,7 @@ from decimal import Decimal
 
 
 def get_max_debt():
-    return 300
+    return 0
 
 
 def get_max_debt_after_payment():
